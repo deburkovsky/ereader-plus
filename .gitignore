@@ -1,0 +1,12 @@
+# личное — никогда в git / personal, never committed
+config.env
+.secrets/
+data/
+backups/
+output/
+boox/apk/work/
+assets/fonts/Bookerly*
+*.apk
+*.idsig
+__pycache__/
+.DS_Store

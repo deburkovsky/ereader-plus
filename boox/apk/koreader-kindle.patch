@@ -1,0 +1,123 @@
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -1,18 +1,19 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="30" android:compileSdkVersionCodename="11" package="org.koreader.launcher" platformBuildVersionCode="30" platformBuildVersionName="11">
++<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="30" android:compileSdkVersionCodename="11" package="org.koreader.kindle" platformBuildVersionCode="30" platformBuildVersionName="11">
+     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+     <uses-permission android:name="android.permission.DOWNLOAD_WITHOUT_NOTIFICATION"/>
+     <uses-feature android:name="android.software.leanback" android:required="false"/>
+     <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+     <uses-feature android:name="android.hardware.type.pc" android:required="false"/>
+     <uses-permission android:name="android.permission.INTERNET"/>
++    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+     <uses-permission android:maxSdkVersion="29" android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+     <uses-permission android:maxSdkVersion="29" android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+     <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
+     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
+-    <application android:allowBackup="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:banner="@mipmap/banner" android:extractNativeLibs="true" android:fullBackupContent="false" android:icon="@mipmap/icon" android:label="KOReader" android:name="org.koreader.launcher.MainApp" android:requestLegacyExternalStorage="true" android:supportsRtl="true" android:usesCleartextTraffic="true">
++    <application android:allowBackup="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:banner="@mipmap/banner" android:extractNativeLibs="true" android:fullBackupContent="false" android:icon="@mipmap/icon" android:label="KOReader Kindle" android:name="org.koreader.launcher.MainApp" android:requestLegacyExternalStorage="true" android:supportsRtl="true" android:usesCleartextTraffic="true">
+         <meta-data android:name="android.max_aspect" android:value="3.1"/>
+         <activity android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|density|layoutDirection|colorMode|fontScale" android:exported="true" android:launchMode="singleInstance" android:name="org.koreader.launcher.MainActivity" android:resizeableActivity="false" android:screenOrientation="nosensor" android:theme="@style/SplashScreen">
+             <meta-data android:name="android.app.lib_name" android:value="luajit-launcher"/>
+@@ -112,7 +113,7 @@
+                 <action android:name="android.intent.action.MAIN"/>
+             </intent-filter>
+         </activity>
+-        <provider android:authorities="org.koreader.launcher.provider" android:exported="false" android:grantUriPermissions="true" android:name="androidx.core.content.FileProvider">
++        <provider android:authorities="org.koreader.kindle.provider" android:exported="false" android:grantUriPermissions="true" android:name="androidx.core.content.FileProvider">
+             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/provider_paths"/>
+         </provider>
+     </application>
+--- a/assets/android.lua
++++ b/assets/android.lua
+@@ -27,6 +27,11 @@
+ for _ = 1, 100 do end
+ 
+ local ffi = require("ffi")
++-- KOReader Kindle: своя папка настроек, чтобы не мешать стандартной копии
++pcall(function()
++    ffi.cdef[[int setenv(const char *name, const char *value, int overwrite);]]
++    ffi.C.setenv("KO_HOME", "/storage/emulated/0/koreader-kindle", 1)
++end)
+ 
+ ffi.cdef[[
+ // posix:
+--- a/smali/org/koreader/launcher/device/DeviceInfo.smali
++++ b/smali/org/koreader/launcher/device/DeviceInfo.smali
+@@ -1706,7 +1706,7 @@
+ 
+     if-eqz v0, :cond_50
+ 
+-    const-string v0, "go6"
++    const-string v0, "go6_2"
+ 
+     invoke-static {v10, v0}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+ 
+--- a/smali/org/koreader/launcher/device/LightsFactory.smali
++++ b/smali/org/koreader/launcher/device/LightsFactory.smali
+@@ -168,11 +168,11 @@
+     .line 21
+     .line 22
+     .line 23
+-    new-instance v0, Lorg/koreader/launcher/device/lights/GenericController;
++    new-instance v0, Lorg/koreader/launcher/device/lights/OnyxSdkLightsController;
+ 
+     .line 24
+     .line 25
+-    invoke-direct {v0}, Lorg/koreader/launcher/device/lights/GenericController;-><init>()V
++    invoke-direct {v0}, Lorg/koreader/launcher/device/lights/OnyxSdkLightsController;-><init>()V
+ 
+     .line 26
+     .line 27
+@@ -431,9 +431,9 @@
+     :pswitch_data_0
+     .packed-switch 0x1
+         :pswitch_a
+-        :pswitch_9
+         :pswitch_9
+         :pswitch_9
++        :pswitch_5
+         :pswitch_9
+         :pswitch_9
+         :pswitch_9
+--- a/smali/org/koreader/launcher/device/lights/OnyxSdkLightsController.smali
++++ b/smali/org/koreader/launcher/device/lights/OnyxSdkLightsController.smali
+@@ -136,7 +136,7 @@
+ .method public getMaxBrightness()I
+     .locals 1
+ 
+-    const/16 v0, 0xff
++    const/16 v0, 0x20
+ 
+     return v0
+ .end method
+@@ -144,7 +144,7 @@
+ .method public getMaxWarmth()I
+     .locals 1
+ 
+-    const/16 v0, 0xff
++    const/16 v0, 0x20
+ 
+     return v0
+ .end method
+@@ -257,7 +257,7 @@
+ 
+     .line 9
+     .line 10
+-    const/16 v1, 0xff
++    const/16 v1, 0x20
+ 
+     .line 11
+     .line 12
+@@ -369,7 +369,7 @@
+ 
+     .line 9
+     .line 10
+-    const/16 v1, 0xff
++    const/16 v1, 0x20
+ 
+     .line 11
+     .line 12

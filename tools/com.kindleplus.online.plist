@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key><string>com.kindleplus.online</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/zsh</string>
+        <string>-lc</string>
+        <string>cd "@PROJECT@" &amp;&amp; echo "== $(date)" &amp;&amp; /opt/homebrew/bin/just online</string>
+    </array>
+    <!-- раз в 15 минут; если Kindle ничего нового не прислал — одна быстрая проверка и всё -->
+    <key>StartInterval</key><integer>900</integer>
+    <key>RunAtLoad</key><true/>
+    <key>StandardOutPath</key><string>@PROJECT@/output/online.log</string>
+    <key>StandardErrorPath</key><string>@PROJECT@/output/online.log</string>
+</dict>
+</plist>

@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "name": "KindlePlus",
+      "priority": 0,
+      "items": [
+        { "name": "1. Probe (diagnostics, safe)", "priority": 1, "action": "/bin/sh", "params": "/mnt/us/kindleplus/bin/probe.sh", "exitmenu": false },
+        { "name": "1b. Probe reader (open a book within 40s)", "priority": 2, "action": "/bin/sh", "params": "/mnt/us/kindleplus/bin/probe-reader.sh", "exitmenu": true },
+        { "name": "2. Install / update", "priority": 2, "action": "/bin/sh", "params": "/mnt/us/kindleplus/bin/install.sh", "exitmenu": false },
+        { "name": "Show stats now", "priority": 3, "action": "/bin/sh", "params": "/var/local/kindleplus/bin/overlay.sh now", "exitmenu": false },
+        { "name": "Uninstall", "priority": 9, "action": "/bin/sh", "params": "/mnt/us/kindleplus/bin/uninstall.sh", "exitmenu": false }
+      ]
+    }
+  ]
+}
