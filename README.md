@@ -1,116 +1,161 @@
-# eReader Plus — KindlePlus
+# eReader Plus
 
-**Reading statistics, sync and AI for a jailbroken Kindle — without replacing the Kindle software. And a Kindle-style KOReader for Onyx Boox.**
+**Small, careful upgrades for e-readers you already own.**
+Reading statistics and an AI dictionary for a jailbroken **Kindle** — without replacing the Kindle software.
+A fast, Kindle-like reading app for **Onyx Boox** — so you never have to touch Android.
 
-[Русская версия](README.ru.md)
+[Русская версия](README.ru.md) · License: GPL-3.0
 
-| Kindle: stats in your library | Kindle: today / streak / heatmap | Boox: home screen | Boox: library |
+| Kindle: your stats as a book in the library | Kindle: select a word → AI card | Boox: home screen | Boox: library |
 |---|---|---|---|
-| ![](docs/screenshots/kindle-stats-cover.png) | ![](docs/screenshots/kindle-stats-today.png) | ![](docs/screenshots/boox-home.png) | ![](docs/screenshots/boox-library.png) |
-
-Two independent parts, one idea: **keep the reader you like, add what is missing.**
-
-- **Kindle** (jailbroken, stock firmware). The stock Kindle reader, store, fonts and design stay exactly as they are. KindlePlus quietly runs next to them: it tracks how long you read, shows the statistics as a document in your Kindle library, explains selected words with AI and syncs everything to *your own* private GitHub repository.
-- **Onyx Boox** (Android). A carefully tuned KOReader that looks and behaves like a Kindle: Kindle-style footer and top bar, a "shelf" home screen, working frontlight and warm light sliders, fast e-ink refresh, AI explanations with voice input, and the same statistics sync.
-
-Both devices feed one dashboard on your Mac and (optionally) your Obsidian daily notes.
+| ![](docs/screenshots/kindle-stats-cover.png) | ![](docs/screenshots/kindle-ai-howto.png) | ![](docs/screenshots/boox-home.png) | ![](docs/screenshots/boox-library.png) |
 
 ---
 
-## Kindle
+## Two independent kits. Take only what you need.
 
-Tested on **Kindle Oasis 10th gen, firmware 5.17.1.0.3**, jailbroken, with KUAL used once for installation. No KOReader, no custom reader — the stock Kindle software does all the reading.
+This repository holds **two separate things** that live together because I use both devices.
+You do **not** need both — a Kindle owner installs only the Kindle kit, a Boox owner only the Boox kit.
 
-**What you get**
+| | 📕 **Kindle kit** | 📗 **Boox kit** |
+|---|---|---|
+| **For** | a jailbroken Kindle you want to keep *stock* | an Onyx Boox (Android) that should feel like a Kindle |
+| **Changes the reader?** | No. The Kindle reader, store and design stay exactly as Amazon made them | Yes. You read in a tuned copy of KOReader |
+| **Adds** | reading statistics · AI explanation of any selected word | Kindle-like home, library, top bar, footer · working light & warm light · AI + voice questions · statistics |
+| **Needs** | jailbreak + KUAL (once) · optional: OpenRouter key, a computer | ADB once to install · optional: OpenRouter key |
+| **Start here** | [Kindle kit ↓](#-kindle-kit) | [Boox kit ↓](#-boox-kit) and [boox/README.md](boox/README.md) |
 
-- **Reading tracker.** A tiny background service checks once a minute whether a book is open and on which page. Minutes when no page was turned are not counted.
-- **Statistics in your library.** "Reading statistics" appears as a document next to your books: today, last 7 days, streak, current book with progress and time left, a 26-week heatmap, hours of day, days of week, per-book speed.
-- **AI card.** Select a word or a phrase — a few seconds later an explanation appears at the bottom of the page (via [OpenRouter](https://openrouter.ai), your key). Answers are saved for your notes.
-- **Online sync.** On Wi-Fi the Kindle pushes its data to a private GitHub repository you own (fine-grained token limited to that one repo). The Mac pulls it, rebuilds the dashboard and updates Obsidian.
-- **Optional sleep screen** with statistics, crash/freeze "black box", OTA blocking, safe speed tweaks ([docs/speed.md](docs/speed.md)).
-- **Remote control without cables** through the same repository: run a command, take a screenshot, push an update — `just k '<command>'`, `just snap`, `just push`.
+Both kits can send your reading time to **your own private GitHub repository** — then one dashboard (and, if you like, your Obsidian notes) shows everything you read, on any device. That part is optional too.
 
-| Today | Year, hours, weekdays |
+---
+
+## Why this exists
+
+**Kindle.** I like the stock Kindle: the typography, the speed, the store, the way it just works. The jailbreak world mostly offers to *replace* the reader (KOReader and friends) — on a Kindle that always felt like a step back to me. I could not find a single option that keeps the Kindle a Kindle. Two things were missing, though:
+
+1. **Statistics.** How much did I read today, this week, this year? Which book, how fast, how much is left? The Kindle keeps none of that.
+2. **A real explanation instead of a dictionary entry.** The built-in dictionary is fine for simple words, useless for names, idioms, archaic words, or a word in a language you don't have a dictionary for.
+
+So the Kindle kit is literally that: **a tiny background tracker + an AI card**. Nothing else on the Kindle changes.
+
+**Boox.** The Boox Go 6 is a wonderful piece of hardware — and Android makes it slow and noisy: a notification shade, a navigation bar, half a dozen readers that all feel unfinished, stock KOReader that looks like 2015. I wanted one place to read, and never leave it: library, statistics, light, dictionary, AI — all inside the reading app, nothing from Android. That's the Boox kit: KOReader tuned until it feels like a Kindle.
+
+---
+
+## 📕 Kindle kit
+
+Tested on **Kindle Oasis 10th gen, firmware 5.17.1.0.3**, jailbroken. No custom reader — the stock Kindle software does all the reading.
+
+### What you get
+
+- 📊 **Reading tracker.** Once a minute a tiny service checks whether a book is open and which page you are on. Minutes without page turns don't count.
+- 📄 **Statistics as a book in your library.** A document "Reading statistics" sits next to your books: today, last 7 days, streak, the current book with progress and time left, a 26-week heatmap, the hours you read, weekdays, speed per book.
+- ✨ **AI card.** Select a word — a short explanation appears at the bottom of the page, *in the context of the book you are reading*: the meaning here, a translation for foreign words, a short note for people, places and events.
+- 🔄 **Sync (optional).** On Wi-Fi the Kindle pushes its data to your private GitHub repository; your computer turns it into a dashboard and the statistics document.
+- Extras: optional statistics sleep screen, freeze/crash "black box", OTA blocking, safe speed tweaks ([docs/speed.md](docs/speed.md)), remote control over the same repo.
+
+| Today, streak, current book | Year, hours, weekdays |
 |---|---|
 | ![](docs/screenshots/kindle-stats-today.png) | ![](docs/screenshots/kindle-stats-year.png) |
 
-*Screenshots are generated from demo data (`just demo`).*
+*Statistics screenshots are generated from demo data (`just demo`).*
 
-**Install**
+### ✨ How to ask the AI on a Kindle
+
+![](docs/screenshots/kindle-ai-howto.png)
+
+1. **Select a word** with your finger, as usual. The Kindle shows its selection menu.
+2. **Tap the gray "Share" icon** in that menu. On a jailbroken Kindle it is inactive and gray — KindlePlus turns it into the **AI button**.
+3. A card appears at the bottom of the page in 2–3 seconds. **Turn the page** to close it.
+
+For a longer quote: highlight it and add a note with a single **`?`** — the answer arrives the same way.
+
+All you need is an [OpenRouter](https://openrouter.ai) API key in `.secrets/kindle.env` (`OPENROUTER_API_KEY=…`). The model is set in `device/kindleplus/config.sh` (`AI_MODEL`); answers are short (about 45 words) and cost a fraction of a cent. Without a key the tracker still works, the AI button simply does nothing.
+
+### Install
+
+You need: a jailbroken Kindle with KUAL, a computer with `just`, `python3` and `gh` (macOS tested; Linux should work).
 
 ```sh
-brew install just gh            # macOS; Python 3.11+ is used for the host part
-cp config.example.env config.env            # your private repo, Obsidian paths, Boox address
-mkdir -p .secrets && cp .secrets.example/kindle.env.example .secrets/kindle.env   # token + repo (+ OpenRouter key)
+git clone https://github.com/deburkovsky/ereader-plus && cd ereader-plus
+cp config.example.env config.env                    # your private data repo, Obsidian paths (optional)
+mkdir -p .secrets && cp .secrets.example/kindle.env.example .secrets/kindle.env   # token + repo + OpenRouter key
 just check
-just deploy                     # Kindle connected over USB
+just deploy                                         # Kindle connected over USB
 ```
 
-On the Kindle: **KUAL → KindlePlus → 1. Probe** (changes nothing, writes a device report), then `just sync && just probe` on the Mac. If `sqlite3`, `eips`, `lipc-*` are present and the probe sees your books — **KUAL → KindlePlus → 2. Install**. The service starts on every boot; KUAL is no longer needed.
+On the Kindle: **KUAL → KindlePlus → 1. Probe** (changes nothing, writes a device report). Back on the computer: `just sync && just probe`. If `sqlite3`, `eips`, `lipc-*` are found and the probe sees your books — **KUAL → KindlePlus → 2. Install**. From now on the service starts with the Kindle; KUAL is no longer needed.
 
 ```sh
-just stats      # pull data from the Kindle (USB) and build output/dashboard.html
+just stats      # pull data over USB and build output/dashboard.html
 just online     # pull what the Kindle pushed over Wi-Fi, rebuild, update Obsidian
-just schedule   # run `just online` automatically (launchd)
-just demo       # demo dashboard, no Kindle needed
+just schedule   # do `just online` automatically
+just demo       # see the dashboard with demo data, no Kindle needed
 ```
 
-Emergency off switch: create an empty file `KINDLEPLUS_OFF` in the Kindle root and reboot. Uninstall: **KUAL → KindlePlus → Uninstall** (data is kept).
+Off switch: an empty file `KINDLEPLUS_OFF` in the Kindle root + reboot. Uninstall: **KUAL → KindlePlus → Uninstall** (your data stays).
 
 ---
 
-## Onyx Boox — "KOReader Kindle"
+## 📗 Boox kit
 
-Tested on **Onyx Boox Go 6 (Gen II), Android 13, firmware 4.2**. Most patches are plain KOReader user patches and work on other Android e-readers too.
+Tested on **Onyx Boox Go 6 (Gen II)**, Android 13, firmware 4.2. Most patches are plain KOReader user patches and work on other Android e-readers too.
 
-| Top bar on tap | Light panel | AI: explain | Ask by voice | Footnotes |
+| Home | Top bar on tap | Light panel | AI: explain | Ask by voice |
 |---|---|---|---|---|
-| ![](docs/screenshots/boox-topbar.png) | ![](docs/screenshots/boox-light.png) | ![](docs/screenshots/boox-ai-explain.png) | ![](docs/screenshots/boox-voice.png) | ![](docs/screenshots/boox-footnote.png) |
+| ![](docs/screenshots/boox-home.png) | ![](docs/screenshots/boox-topbar.png) | ![](docs/screenshots/boox-light.png) | ![](docs/screenshots/boox-ai-explain.png) | ![](docs/screenshots/boox-voice.png) |
 
-| Reading | Dictionary + AI button | Inside the Articles folder |
-|---|---|---|
-| ![](docs/screenshots/boox-reading.png) | ![](docs/screenshots/boox-dictionary.png) | ![](docs/screenshots/boox-articles.png) |
+| Reading | Dictionary + AI button | Articles folder | Footnotes |
+|---|---|---|---|
+| ![](docs/screenshots/boox-reading.png) | ![](docs/screenshots/boox-dictionary.png) | ![](docs/screenshots/boox-articles.png) | ![](docs/screenshots/boox-footnote.png) |
 
-*Boox screenshots: public-domain books from [Standard Ebooks](https://standardebooks.org), essays by Emerson and Thoreau from [Project Gutenberg](https://www.gutenberg.org).*
+### What you get
 
-**What you get**
+- 🏠 **A home screen about your book:** the one you're reading as a big 3D cover with progress, time left and today's stats; recent books on a small shelf with real spines.
+- 📚 **A Kindle-like library** with large covers, and an **Articles** folder drawn as a fan of magazines, a card drawer or a magazine tray (long-press to switch).
+- 📖 **Kindle-style reading:** footer "12 min left in chapter · 42%" (tap to cycle), a thin top bar on tap with **‹ Library**, contents, search, Aa, bookmark. One font and margin setting for all books (long-press **Aa** for a per-book exception).
+- 💡 **Light that works:** frontlight and warm light sliders you can drag without lifting your finger — no Android shade.
+- ⚡ **Fast, calm e-ink:** quick refresh for menus, a clean refresh for pages, gray text selection that follows the finger and doesn't jump to the next line.
+- ✨ **AI explain:** in the dictionary popup, one big button → *meaning* + *what it means in this book*.
+- 🎙 **Voice questions:** "Ask another question" → **Say it** → speak → the text is in the field. Uses the Boox microphone and OpenRouter.
+- 📰 **Long reads:** `just article story.md` turns an article into an EPUB with a generated "Longread" cover and sends it to the Boox.
+- 🔄 **Statistics sync** to the same private repo; books count as reading time, articles are tracked separately.
 
-- **Kindle-like reading:** Kindle-style footer ("12 min left in chapter · 42%", tap to cycle), top bar on tap with **‹ Library**, TOC, search, Aa, bookmark; one font/margins setting for all books (per-book override on long-press of Aa).
-- **Home "showcase":** the book you are reading as a big 3D cover with progress, time left and today's stats; recent books on a small shelf with real spines.
-- **Library** with large covers, and a special **Articles** folder drawn as a fan / card drawer / magazine tray (long-press to switch).
-- **Working frontlight + warm light** on Go 6 Gen II (Onyx SDK), sliders you can drag without lifting the finger; no Android shade, no navigation bar.
-- **Fast e-ink UI refresh** (DU waveform for menus, crisp refresh for pages), Kindle-like gray text selection that follows the finger and does not jump to the next line on release.
-- **Drag-to-skim** the progress bar with chapter name and "back to where I was".
-- **AI explain** (definition + meaning in this book) and **voice input** for questions to the assistant — microphone → OpenRouter speech-to-text.
-- **Long reads:** `just article story.md` turns an article into an EPUB with a generated "Longread" cover and sends it to the Boox.
-- **Statistics sync** to the same private repo; books count as reading time, articles/collections are tracked separately.
-- **Footnote crash fix** for this KOReader build on Android (book font in the footnote popup).
+Everything happens inside one app — you don't go back to Android at all.
 
-**Install** — see **[boox/README.md](boox/README.md)**: build the APK from official KOReader with one patch (`boox/apk/build.sh`), install ZenOS + Assistant plugins, copy the patches.
+**Install:** see **[boox/README.md](boox/README.md)** — build the APK from official KOReader with one patch (`boox/apk/build.sh`), add the ZenOS and Assistant plugins, copy the patches.
 
 ---
 
-## Mac side: dashboard and Obsidian
+## 📈 Your reading, in one place (optional)
 
-`host/stats.py` merges Kindle + Boox data into `output/dashboard.html` and a PDF that goes back to the Kindle library. With `OBSIDIAN_*` set in `config.env` it also:
+Both kits can push to one private GitHub repository you create. `host/stats.py` then builds:
 
-- writes reading minutes into the daily note (property `чтение_мин`) and ticks your "read" habit checkbox,
-- adds a "Reading on Kindle" callout with progress and sessions to each book note,
-- regenerates a "Reading statistics" note.
+- `output/dashboard.html` — days, hours, weekdays, books, speed;
+- the "Reading statistics" PDF that goes back into the Kindle library;
+- **Obsidian** (if you set `OBSIDIAN_*` in `config.env`): reading minutes in your daily note and a ticked "read" habit, a reading callout in each book note, and a statistics note. It never deletes what you wrote and skips notes you edited in the last 3 minutes.
 
-It never deletes what you wrote, skips notes edited in the last 3 minutes and logs every change.
+## 🔒 Privacy
 
-## Privacy
+- Reading data goes only to **your** private repository. Tokens live in git-ignored files (`.secrets/`, `config.env`, `kp-sync.env` on the Boox).
+- AI features send only the selected text, your question or your voice recording to OpenRouter, with your key.
+- This repository contains no personal data — it is assembled from an allow-list and scanned before every release.
 
-- Your reading data goes only to **your** private GitHub repository. Tokens live in git-ignored files (`.secrets/`, `config.env`, `kp-sync.env` on the Boox) and are never printed.
-- AI features send only the selected text / your question / your recording to OpenRouter, with your key.
-- This repository contains no personal data: `tools/make_release.py` builds it from an allow-list and scans the result.
+## ❓ FAQ
+
+**Will the Kindle kit change how my Kindle looks?** No. It doesn't touch the reader, fonts or menus; it reads what the Kindle already records and adds a document to the library. The AI card is drawn over the page and disappears on the next page turn.
+
+**Do I need a computer?** To install — yes. Day to day — no: the tracker and the AI card run on the device. The statistics document and dashboard are built on the computer from the synced data.
+
+**Do I need a Boox Go 6?** The patches work in any KOReader on Android. The APK patch adds the Go 6 Gen II frontlight fix and a separate app copy; other Boox models may need their own device name in the patch.
+
+**Is the AI expensive?** Explanations are a few hundred tokens; with small models on OpenRouter that's a fraction of a cent each.
 
 ## Layout
 
 ```
 device/      Kindle: service, tracker, sync, AI card, sleep screen, KUAL menu
-host/        Mac: statistics, dashboard, PDF for Kindle, Obsidian
+host/        computer: statistics, dashboard, PDF for Kindle, Obsidian
 tools/       remote control, covers, articles → EPUB, Boox helpers
 boox/        KOReader patches, modified ZenOS files, APK patch + build script
 docs/        notes and screenshots
@@ -118,6 +163,6 @@ docs/        notes and screenshots
 
 ## Credits and license
 
-Built on the shoulders of [KOReader](https://github.com/koreader/koreader) (AGPL-3.0), [ZenOS / Zen UI](https://github.com/AnthonyGress/zen_ui.koplugin) (GPL-3.0), [Assistant for KOReader](https://github.com/omer-faruq/assistant.koplugin) (GPL-3.0), [FBInk](https://github.com/NiLuJe/FBInk), KUAL and the Kindle jailbreak community.
+Built on [KOReader](https://github.com/koreader/koreader) (AGPL-3.0), [ZenOS / Zen UI](https://github.com/AnthonyGress/zen_ui.koplugin) (GPL-3.0), [Assistant for KOReader](https://github.com/omer-faruq/assistant.koplugin) (GPL-3.0), [FBInk](https://github.com/NiLuJe/FBInk), KUAL and the Kindle jailbreak community. Demo books from [Standard Ebooks](https://standardebooks.org), essays from [Project Gutenberg](https://www.gutenberg.org).
 
-KindlePlus is licensed under **GPL-3.0** (see [LICENSE](LICENSE)). Not affiliated with Amazon or Onyx. Jailbreaking voids warranties; you do this at your own risk.
+**GPL-3.0** — see [LICENSE](LICENSE). Not affiliated with Amazon or Onyx. Jailbreaking voids warranties; you do it at your own risk.
