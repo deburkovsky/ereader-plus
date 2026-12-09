@@ -28,7 +28,7 @@ adb shell pm grant org.koreader.kindle android.permission.RECORD_AUDIO
 Copy into `/sdcard/koreader-kindle/plugins/`:
 
 - **ZenOS 4.3.2** — https://github.com/AnthonyGress/zen_ui.koplugin (GPL-3.0). Then copy our modified files over it: [`zen/`](zen) keeps ZenOS paths (home "showcase" with 3D covers and spines, the Articles folder hook, a wider bottom-swipe zone, sliders that follow the finger).
-- **Assistant** — https://github.com/omer-faruq/assistant.koplugin (GPL-3.0). Put your OpenRouter key into its `configuration.lua` (provider `openai_openrouter`). The voice input reads the key from there.
+- **Assistant** — https://github.com/omer-faruq/assistant.koplugin (GPL-3.0). Put your OpenRouter key into its `configuration.lua` (provider `openai_openrouter`). The voice input reads the key from there. Also set `features.default_folder_for_logs = "/storage/emulated/0/koreader-kindle/ai-notes/"` — otherwise saved AI answers land next to the book as `<book>.epub.md` and show up in your library.
 
 ZenOS settings we use: home preset with only the `strip` widget; tabs Home · Stats · Continue · Library; `reader_top_status_bar = false`; `reader_footer.chapter_time_format = "koreader"`; `reader_bottom_swipe.mode = "reader_controls"`; quick settings with warm light; `context_menu.show_plugin_actions = true` (for the long-press buttons below); online metadata lookups and update checks off.
 
@@ -39,6 +39,7 @@ Copy [`patches/*.lua`](patches) into `/sdcard/koreader-kindle/patches/` and rest
 | Patch | What it does |
 |---|---|
 | `2-kindle-topbar.lua` | Tap at the top: thin Kindle bar — **‹ Library**, TOC, search, Aa, bookmark, menu. Long-press **Aa**: own font/margins for this book. |
+| `2-library-scroll.lua` | Library scrolls vertically like a Kindle: swipe up — next screen of books, swipe down — previous. |
 | `2-kindle-footer.lua` | Footer "N min left in chapter · X%", tap cycles modes. |
 | `2-global-style.lua` | Font, size, margins, line spacing are shared by all books. |
 | `2-frontlight-cache.lua` | Frontlight and warm light through Onyx `DeviceController` without the system HUD that steals the touch. |
